@@ -40,7 +40,6 @@
     const v = values();
     if (!v.teamName || !v.leaderName || !v.contact || !v.entryFee || !v.timeSlot) return "Complete every required team detail.";
     if (!window.A2Validation.phone(v.contact)) return "Enter a valid 10-digit Indian mobile number.";
-    if (v.whatsapp && !window.A2Validation.phone(v.whatsapp)) return "Enter a valid 10-digit WhatsApp number or leave it blank.";
     return "";
   }
   function validatePlayers() {
@@ -58,7 +57,7 @@
     const v = values();
     return {
       teamName: v.teamName.trim(), leaderName: v.leaderName.trim(),
-      contact: v.contact.trim(), whatsapp: v.whatsapp.trim(),
+      contact: v.contact.trim(),
       entryFee: Number(v.entryFee), entryTier: prizes[v.entryFee].label,
       timeSlot: v.timeSlot,
       players: Array.from({ length: 4 }, (_, i) => ({
@@ -74,7 +73,7 @@
     const data = payload(), p = prizes[data.entryFee];
     const fields = [
       ["TEAM NAME", data.teamName], ["TEAM LEADER", data.leaderName],
-      ["CONTACT NUMBER", data.contact], ["WHATSAPP", data.whatsapp || "Not provided"],
+      ["CONTACT NUMBER", data.contact],
       ["ENTRY CATEGORY", `${data.entryTier} · ₹${data.entryFee} per team`],
       ["PREFERRED TIME", data.timeSlot], ["LOBBY PRIZE POOL", `₹${p.first} / ₹${p.second} / ₹${p.third}`]
     ];
