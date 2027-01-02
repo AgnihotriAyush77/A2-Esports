@@ -13,7 +13,6 @@ window.A2_GOOGLE_FORM = {
     teamName: "",
     leaderName: "",
     contact: "",
-    whatsapp: "",
     entryFee: "",
     timeSlot: "",
     players: [
