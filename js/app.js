@@ -1,8 +1,8 @@
 (() => {
   const tiers = [
-    { fee: 15, name: "BRONZE", className: "", first: 40, second: 20, third: 12, total: 180 },
-    { fee: 30, name: "SILVER", className: "featured", first: 80, second: 40, third: 24, total: 360 },
-    { fee: 50, name: "GOLD", className: "", first: 135, second: 65, third: 40, total: 600 }
+    { fee: 15, name: "BRONZE", className: "", first: 45, second: 40, third: 30, total: 180 },
+    { fee: 30, name: "SILVER", className: "featured", first: 90, second: 80, third: 60, total: 360 },
+    { fee: 50, name: "GOLD", className: "", first: 150, second: 133, third: 100, total: 600 }
   ];
   const root = document.getElementById("tierGrid");
   root.innerHTML = tiers.map(t => `
