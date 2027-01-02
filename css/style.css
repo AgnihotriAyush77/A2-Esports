@@ -16,3 +16,16 @@
 .promo-modal>.button{width:100%}
 .promo-later{margin-top:15px;background:none;border:0;color:#8c95a6;font-size:10px;cursor:pointer;text-decoration:underline}
 @media(max-width:480px){.promo-modal{padding:35px 20px 23px}.promo-modal h2{font-size:42px}.promo-prizes{gap:10px;font-size:11px}}
+
+/* Prize table: readable on narrow screens without horizontal clipping */
+.prize-table-wrap{overflow:visible}
+.prize-table{min-width:0}
+@media(max-width:650px){
+  .prize-table,.prize-table tbody{display:block;width:100%}
+  .prize-table thead{display:none}
+  .prize-table tbody tr{display:grid;grid-template-columns:1fr 1fr;background:#101521;border:1px solid #2a3140;margin-bottom:12px}
+  .prize-table tbody td{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 14px;border-top:1px solid #262d3c;font-size:14px}
+  .prize-table tbody td:first-child{grid-column:1/-1;background:#151b28;font-size:15px}
+  .prize-table tbody td:not(:first-child)::before{content:attr(data-label);color:#9299aa;font-size:9px;letter-spacing:.7px;text-transform:uppercase}
+  .prize-table tbody td small{margin:0 0 0 8px}
+}
